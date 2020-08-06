@@ -1,4 +1,4 @@
-While the repository uses [git-cz](https://www.npmjs.com/package/git-cz) to guide you through writing excellent commit messages, if it doesn't run for you or you are committing in an environment that doesn't support it, the following structure should be used for writing commit messages:
+While the repository uses [commitizen](https://github.com/commitizen/cz-cli) to guide you through writing excellent commit messages, if it doesn't run for you or you are committing in an environment that doesn't support it, the following structure should be used for writing commit messages:
 
 ```
 :emoji:(scope) Subject
