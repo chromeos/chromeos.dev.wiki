@@ -47,7 +47,7 @@ You'll also need the following command-line tools installed (they _may_ be insta
 - [FFmpeg](https://ffmpeg.org/)
 - [WebP](https://developers.google.com/speed/webp/)
 
-Form Chrome OS devices, you can install all of the prerequisites you need at once by running the following command in your [Linux (Beta) Terminal](https://cros-staging.web.app/en/linux)
+From Chrome OS devices, you can install all of the prerequisites you need at once by running the following command in your [Linux (Beta) Terminal](https://cros-staging.web.app/en/linux)
 
 ```bash
 sudo apt-get update && sudo apt-get install giflib-tools webp ffmpeg autoconf build-essential
