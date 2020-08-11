@@ -39,7 +39,7 @@ In order to build our site locally, you need to start by [forking and cloning](h
 
 ### Prerequisites & dependencies
 
-The core site needs [Node.js](https://nodejs.org/en/) `12.16.1` and our functions need Node.js `10.x`. In order to install and manage these different versions of Node, we recommend installing a node version manager; we like [Volta](https://volta.sh/) for its speed and simplicity. Once Volta is installed, it will automatically install, if needed, and use the correct versions of Node when you try and run any Node commands in our project.
+The core site needs [Node.js](https://nodejs.org/en/) `12.16.1` and our functions need Node.js `10.x`. In order to install and manage these different versions of Node, we recommend installing a node version manager; we like [Volta](https://volta.sh/) for its speed and simplicity. Once Volta is installed, it will automatically install, if needed, and use the correct versions of Node when you try and run any Node commands in our project. You can make sure you're on the right Node version by running node -v. If you accidentally built with an incorrect version of node, first install the correct version of node. Once you have the correct version of  remove the node_modules directory and try running npm install again.
 
 You'll also need the following command-line tools installed (they _may_ be installed as part of [installing dependencies](#installing-dependencies), but making sure they're installed to begin with is a good troubleshooting step):
 
