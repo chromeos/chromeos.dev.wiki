@@ -72,10 +72,7 @@ Lack of spacing makes it a little harder to read in source:
 Text after...
 ```
 
-### Use a single H1 heading 
-
-Use one H1 heading as the title of your document. Subsequent headings should be
-H2 or deeper. 
+Do not use H1s in markdown; use titles in frontmatter instead
 
 ### Capitalization of titles and headers
 

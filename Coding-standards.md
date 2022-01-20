@@ -4,15 +4,15 @@
 2. [Javascript style guide](#javascript-style-guide)
    1. [Reading](#reading)
    2. [Project considerations](#project-considerations)
-   3. [Javascript on 11ty files](#javascript-on-11ty-files)
+   3. [Extending our Build Process](#extending-our-build-process)
    4. [Javascript on chromeOS.dev pages](#javascript-on-chromeosdev-pages)
 3. [HTML style guide](#html-style-guide)
    1. [Reading](#reading-1)
    2. [Project considerations](#project-considerations-1)
    3. [Things to avoid](#things-to-avoid)
    4. [Images](#images)
-   5. [About anchor tags (links)](#about-anchor-tags-links)
-4. [CSS/SASS style guide](#csssass-style-guide)
+   5. [Anchor tags](#anchor-tags)
+4. [CSS style guide](#css-style-guide)
    1. [Project considerations](#project-considerations-2)
    2. [CSS Variables](#css-variables)
    3. [Typography](#typography)
@@ -49,7 +49,7 @@ All Javascript files **must** start with the following license disclaimer:
 
 ```
 /**
- * Copyright 2019 Google LLC
+ * Copyright 2022 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -65,25 +65,24 @@ All Javascript files **must** start with the following license disclaimer:
  */
 ```
 
-If you need to add some configurations, plugins, collections, etc. to eleventy, go to `.eleventy.js` file and add them following the existing patterns.
+If you need to add some configurations, plugins, collections, etc… to Eleventy, do so in the `.eleventy.js` file and add them following existing patterns. Similarly, if you need to add some configurations, plugins, etc… to Vite, do so in the `vite.config.js` file and add them following existing patterns. HTML transformations should be done via a PostHTML plugin, inside `lib/transforms`, and added as a plugin to the Vite PostHTML plugin in `vite.config.js`.
 
-The project uses [a static site scaffold](https://github.com/chromeos/static-site-scaffold) that defines the base configuration for the site. Before adding any new extension/plugin to the project, make sure your additions apply only for the `chromeOS.dev` site. If you need a feature that should be handled by the scaffold please log a [Github issue here](https://github.com/chromeos/static-site-scaffold/issues).
+### Extending our Build Process
 
-### Javascript on 11ty files
+Code to extend our build process should be placed under the `lib` folder in one of the following sub-folders:
 
-Javascript code for the 11ty build process should be placed under the `lib/` folder. Place your code in one of the existing folders according to its functionality.
-
-- `collections/` contains code to [add collections to 11ty](https://www.11ty.dev/docs/collections/).
-- `filters/` contains code to [filter data on 11ty templates](https://www.11ty.dev/docs/filters/)
-- `helpers/` contains utility functions.
-
-11ty allows us to use `*.js` files dynamically to create [global data files](https://www.11ty.dev/docs/data-js/). Those files are located in the `pages/_data/` folder.
+- `collections` - code to [add collections to 11ty](https://www.11ty.dev/docs/collections/)
+- `filters` - code to [filter data on 11ty templates](https://www.11ty.dev/docs/filters/)
+- `helpers` - utility functions
+- `markdown` - markdown rendering
+- `linting` - linting extensions, including [remark](https://www.npmjs.com/package/remark-cli) rules and content model schemas
+- `transforms` - HTML transformations
 
 ### Javascript on chromeOS.dev pages
 
-Before adding any new Javascript code make sure you explore all HTML/CSS/SASS alternatives and none of them worked as you needed.
+Before adding any new Javascript, make sure you explore all HTML and CSS alternatives and determine that and none of them worked as needed.
 
-`main.js` is the entry point of the Javascript code and it’s located in the `src/js/` folder.
+`main.js` is the entry point of the Javascript code and it’s located in the `site/js/` folder.
 
 Global components should be initialized on the `DOMContentLoaded` event handler following the pattern defined by `MainNavigation` class. i.e. the _Navigation_
 
@@ -91,7 +90,7 @@ Components used on a specific page will use [Dynamic imports](https://v8.dev/fea
 
 ## HTML style guide
 
-The project is powered by Nunjucks which is a templating language, however, all the templates are written to html files.
+The project is powered by Nunjucks which is a templating language, however, all the templates are written to HTML files.
 
 The html structure plays an important role for accessibility, therefore, it’s very important to make sure that the semantic element clearly describes its meaning properly according to the designs.
 
@@ -115,34 +114,23 @@ The html structure plays an important role for accessibility, therefore, it’s 
 
 ### Images
 
-The project has an image preprocessor that creates versions of an images in different formats and sizes in order to use a picture element with different sources that will load (lazy load) according to the viewport width and browser compatibility.
-
-- To use this preprocessor images needs to be placed on the html code using the <img> tag and the absolute path to the root of the domain.
-
+* All images, except our UI icons, favicon, and PWA icons, are served from an image-optimization CDN. All image URLs for images served from the CDN should be prefixed with `ix://` instead of a domain to be properly transformed, so if an image was available at `posts/foo/image.png` on the CDN, the URL should be `ix://posts/foo/image.png` in our codebase. If you need help uploading an image to our CDN, please reach out to one of the site administrators.
 * Images should include the `alt` attribute with a description text. If the image is decorative it should have `alt=”’` [Image alt](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img)
 
-```
-
-<img src="/images/stories/infinite-painter/hero.jpg" alt="description" />
-```
-
-### About anchor tags (links)
+### Anchor tags
 
 - Don't include `target="_blank"`. We want to [preserve default behavior](https://css-tricks.com/use-target_blank/) unless there's a great need to.
 - Don’t manually include `rel="noopener"`, our build process will automatically add it.
 
-## CSS/SASS style guide
+## CSS style guide
 
-All component styles are written to SASS files and compiled to generate a single CSS file.
-
-The layout is based on [Fluid layout](https://techterms.com/definition/fluid_layout) web page design, that means the **Standard Breakpoints** are not required.
-
-Before to begin styling components make sure you have read the following project considerations:
+* All component styles are written in the `scss` syntax of Sass and compiled to generate a single CSS file.
+* Layout is based on [Fluid layout](https://techterms.com/definition/fluid_layout) web page design, that means there are no "standard breakpoints", but rather there are component and layout based breakpoints
 
 ### Project considerations
 
 - File names **must** be written in [**kebab-case**](<[https://wiki.c2.com/?KebabCase](https://wiki.c2.com/?KebabCase)>)
-- Each component has a separate SASS file with its own style scope, and should be placed on the **components** folder (`/src/sass/components/_*.scss`), then imported on `style.scss` SASS file (`/src/style.scss`)
+- Each component has a separate Sass file with its own style scope, and should be placed on the **components** folder (`site/sass/components/_*.scss`), then imported on `style.scss` Sass file (`site/sass/style.scss`)
 - Any style file **must** have an overview description at the beginning
 
 ```scss
@@ -152,7 +140,7 @@ Before to begin styling components make sure you have read the following project
 }
 ```
 
-- Each SASS partial should only have one block –or component– in it.
+- Each Sass partial should only have one block (see next), or component, in it.
 - Following [BEM](<[https://en.bem.info/methodology/quick-start/](https://en.bem.info/methodology/quick-start/)>) style pattern, all nested styles **must** be nested by ampersand `&__element` to generate a single class.
 
 ```html
@@ -175,23 +163,9 @@ Before to begin styling components make sure you have read the following project
 
 - Avoid using “arbitrary numbers” without a coherent use. When selecting a number that may look arbitrary please add a comment explaining your reasoning.
 - **Do not** use `base64` encoded images in CSS
-
-```scss
-.element {
-  background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAAJElEQVR4AWOgIRgFo6AfiP/jwP3UMKyfGi7rp9ibYDwMwSgAADxeEG2HFwlfAAAAAElFTkSuQmCC');
-}
-```
-
-- Use relative paths
-
-```scss
-.element {
-  background: url('/images/icons/arrow-drop-down.svg');
-}
-```
-
-- Use `margin` for spacing between elements and `padding` for content spacing.
-- When using `display: grid` is preferred to use `grid-gap` for adding spacing around items on the grid.
+- Use absolute paths (`/foo/bar`) in URLs
+- Use `margin` for spacing between elements and `padding` for spacing inside an element.
+- When using `display: grid` is preferred to use `gap` for adding spacing around items on the grid.
 - Prefixes like `-webkit` and `-moz-` are **blocked** by project linter, but you can use `// sass-lint:disable-line no-vendor-prefix` at the end of the line to disable it. Please use it just in **certain circumstances** like override browser-specific styling.
 - Group common styles.
 
@@ -205,9 +179,7 @@ Before to begin styling components make sure you have read the following project
 ```
 
 - **Do not** style HTML tags directly unless you have no other way to style an element, for example styling HTML generated from markdown files or markdownIt plugins.
-- In case of using any breakpoint (requirement only) the project has a dependency to create safe breakpoints. You can [Read more about](https://github.com/chromeos/chromeos.dev/wiki/Working-with-Media-Queries) how to use it.
-
-Make sure **keeping the component scope**
+- In case of using any breakpoint (requirement only) the project has a dependency to create safe breakpoints. You can [Read more about](https://github.com/chromeos/chromeos.dev/wiki/Working-with-Media-Queries) how to use it. Make sure to **keep the component scope**
 
 ```scss
 // <file overview>
@@ -222,8 +194,8 @@ Make sure **keeping the component scope**
 
 ### CSS Variables
 
-- **Global** variables **must** be written to the `_vars.scss` SASS file (`/src/sass/globals/_vars.scss`) .
-- Local variables **must** be written to its specific component SASS file, at the beginning of the file, keeping the component scope.
+- **Global** variables **must** be written to the `_vars.scss` SASS file (`site/sass/globals/_vars.scss`) .
+- Local variables **must** be written to its specific component Sass file, at the beginning of the file, keeping the component scope.
 
 ```scss
 // <file overview>
@@ -236,14 +208,14 @@ Make sure **keeping the component scope**
 ```
 
 - Variable names **must** be written in [**kebab-case**](<[https://wiki.c2.com/?KebabCase](https://wiki.c2.com/?KebabCase)>).
-- Use **Google** colors variables provided by `_colors.scss` file (`/src/sass/globals/_colors.scss`)
+- Use **Google** colors variables provided by `_colors.scss` file (`site/sass/globals/_colors.scss`)
 - **Do not** add new colors, only if it is a requirement.
 
 ### Typography
 
 Typography for the site is defined in `typography.scss`. This file contains general styling for anchors across the site, and a base class for texts called `.type`. The `.type` class defines the flow and spacing of elements for long format content (content from `.md` files). Headings are defined to change size using the `clamp` function between a min value that will work for small viewports and a max value that will work for large viewports. For browsers that don't support `clamp` the font size will be the same across all viewports (medium size font).
 
-Here is an exmaple of the compiled CSS for `type--h1`.
+Here is an example of the compiled CSS for `type--h1`.
 
 ```scss
 .type--h1 {
@@ -262,7 +234,7 @@ Here is an exmaple of the compiled CSS for `type--h1`.
 
 - Changes in global typography styles **must** be written to the `_typography.scss` SASS file.
 - When writing a new component use classes defined on typography file. **Do not** redeclare `font-size` or `font-family` in component styles unless there is no other way..
-- Use classes provided by `_typography.scss` file (`/src/sass/components/_typography.scsss`) instead of styling html tags fonts.
+- Use classes provided by `_typography.scss` file (`site/sass/components/_typography.scsss`) instead of styling html tags fonts.
 
 ### Modern functionality
 
@@ -312,9 +284,8 @@ Here's a small cheatsheet conversion table between `pixels` and `rems`.
 
 ## Nunjucks style guide
 
-The project uses Prettier as code formatter and it does not support `nunjucks` syntax formatting the code as `HTML`.
-
-Conditional and variable definitions need to be written in a single line.
+- The project uses Prettier as code formatter and it does not support `nunjucks` syntax formatting the code as `HTML`.
+- Conditional and variable definitions need to be written in a single line.
 
 ```html
 <title>
@@ -322,11 +293,10 @@ Conditional and variable definitions need to be written in a single line.
 </title>
 ```
 
-New components will be located at templates/\_components level.
+- New components will be located at templates/\_components level.
+- Macros follow the same name convention as the file that includes them using `camelCase`.
 
-Macros follow the same name convention as the file that includes them using camelCase if desired.
-
-icon-card.html
+`icon-card.html`
 
 ```html
 {% macro iconCard(data, defaultText) -%}
@@ -336,9 +306,7 @@ icon-card.html
 {%- endmacro %}
 ```
 
-Macros need to be documented.
-
-- Use [JSDoc](https://jsdoc.app/) style documentation for all macros
+- Macros need to be documented.. Use [JSDoc](https://jsdoc.app/) style documentation for all macros
 
 ```html
 <!--{#
