@@ -1,27 +1,27 @@
 <!-- TOC -->
 
-1. [Prettier](#prettier)
-2. [Javascript style guide](#javascript-style-guide)
-   1. [Reading](#reading)
-   2. [Project considerations](#project-considerations)
-   3. [Extending our Build Process](#extending-our-build-process)
-   4. [Javascript on chromeOS.dev pages](#javascript-on-chromeosdev-pages)
-3. [HTML style guide](#html-style-guide)
-   1. [Reading](#reading-1)
-   2. [Project considerations](#project-considerations-1)
-   3. [Things to avoid](#things-to-avoid)
-   4. [Images](#images)
-   5. [Anchor tags](#anchor-tags)
-4. [CSS style guide](#css-style-guide)
-   1. [Project considerations](#project-considerations-2)
-   2. [CSS Variables](#css-variables)
-   3. [Typography](#typography)
-   4. [Modern functionality](#modern-functionality)
-   5. [Units](#units)
-   6. [Reading](#reading-2)
-5. [Nunjucks style guide](#nunjucks-style-guide)
-   1. [Reading](#reading-3)
-6. [General reading](#general-reading)
+- [Prettier](#prettier)
+- [Javascript style guide](#javascript-style-guide)
+  - [Reading](#reading)
+  - [Project considerations](#project-considerations)
+  - [Extending our Build Process](#extending-our-build-process)
+  - [Javascript on ChromeOS.dev pages](#javascript-on-chromeosdev-pages)
+- [HTML style guide](#html-style-guide)
+  - [Reading](#reading-1)
+  - [Project considerations](#project-considerations-1)
+  - [Things to avoid](#things-to-avoid)
+  - [Images](#images)
+  - [Anchor tags](#anchor-tags)
+- [CSS style guide](#css-style-guide)
+  - [Project considerations](#project-considerations-2)
+  - [CSS Variables](#css-variables)
+  - [Typography](#typography)
+  - [Modern functionality](#modern-functionality)
+  - [Units](#units)
+  - [Reading](#reading-2)
+- [Nunjucks style guide](#nunjucks-style-guide)
+  - [Reading](#reading-3)
+- [General reading](#general-reading)
 
 <!-- /TOC -->
 
@@ -78,7 +78,7 @@ Code to extend our build process should be placed under the `lib` folder in one 
 - `linting` - linting extensions, including [remark](https://www.npmjs.com/package/remark-cli) rules and content model schemas
 - `transforms` - HTML transformations
 
-### Javascript on chromeOS.dev pages
+### Javascript on ChromeOS.dev pages
 
 Before adding any new Javascript, make sure you explore all HTML and CSS alternatives and determine that and none of them worked as needed.
 

@@ -1,4 +1,4 @@
-The following highlights key files and folders you're likely to use in chromeOS.dev's folder structure, with explanations following.
+The following highlights key files and folders you're likely to use in ChromeOS.dev's folder structure, with explanations following.
 
 ```
 .

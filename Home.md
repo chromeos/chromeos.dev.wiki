@@ -1,8 +1,8 @@
-Thanks for your interest in contributing to chromeOS.dev! The following topics will help guide you towards the best place to provide feedback, how to work with us on GitHub, and how to build and run the site locally. Once you're set up, be sure to check out our [folder structure](Folder-Structure) to learn where everything goes and our [coding standards](Coding-standards) to learn our best practices for writing code.
+Thanks for your interest in contributing to ChromeOS.dev! The following topics will help guide you towards the best place to provide feedback, how to work with us on GitHub, and how to build and run the site locally. Once you're set up, be sure to check out our [folder structure](Folder-Structure) to learn where everything goes and our [coding standards](Coding-standards) to learn our best practices for writing code.
 
 <!-- TOC -->
 
-1. [Improve Chrome OS or chromeOS.dev](#improve-chrome-os-or-chromeosdev)
+1. [Improve Chrome OS or ChromeOS.dev](#improve-chrome-os-or-chromeosdev)
    1. [Tracking progress](#tracking-progress)
 2. [Local development](#local-development)
    1. [Prerequisites & dependencies](#prerequisites--dependencies)
@@ -19,9 +19,9 @@ Thanks for your interest in contributing to chromeOS.dev! The following topics w
 
 <!-- /TOC -->
 
-## Improve Chrome OS or chromeOS.dev
+## Improve Chrome OS or ChromeOS.dev
 
-Thanks for your feedback! For Chrome OS, please [file a defect](https://bugs.chromium.org/p/chromium/issues/entry?template=Defect+on+Chrome+OS) on the Chromium bug tracker and follow-up there for updates. For chromeOS.dev, [file an issue](https://github.com/chromeos/chromeos.dev/issues/new/choose) and a team member should reply shortly. Please follow these best practices when filing an issue here for us:
+Thanks for your feedback! For Chrome OS, please [file a defect](https://bugs.chromium.org/p/chromium/issues/entry?template=Defect+on+Chrome+OS) on the Chromium bug tracker and follow-up there for updates. For ChromeOS.dev, [file an issue](https://github.com/chromeos/chromeos.dev/issues/new/choose) and a team member should reply shortly. Please follow these best practices when filing an issue here for us:
 
 - Please create or follow-up on an issue, and have a discussion with a maintainer about the issue in the issue, before filing a PR.
 - Please include as much information as possible about your browsing context when filing a bug report
