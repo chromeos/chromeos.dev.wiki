@@ -96,3 +96,31 @@ The tools we use can be broken down into two types, build tools and test tools. 
 - [Prettier](https://prettier.io/) - Code formatter
 - [ESLint](https://eslint.org/) - JavaScript linter
 - [EditorConfig](https://editorconfig.org/) - Tool to share editor configuration across projects
+
+## PR Titles
+
+PR titles should be formatted as follows:
+
+```
+{emoji}({section}) {title}
+```
+
+Where `emoji` and `title` are required, and `section` is optional.
+
+| Emoji | Meaning             |
+| :---: | :------------------ |
+|  🐎   | Improve performance |
+|  🐛   | Fix bug             |
+|  🆕   | Add new feature     |
+|  📝   | Add or update docs or content         |
+|  ♻️   | Refactor            |
+|  📌   | Pin dependencies    |
+|  💎   | Improve code style  |
+
+| Section | Meaning                                                |
+| :-----: | :----------------------------------------------------- |
+| `site`  | Pertaining to the site (HTML, CSS, JS) served to users |
+| `build` | Pertaining to the build system, including CI           |
+| `test`  | Pertaining to tests, including linting                 |
+| `functions` | Pertaining to the serverless functions |
+| `content` | Pertaining to site content |
