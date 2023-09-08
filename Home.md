@@ -43,7 +43,7 @@ Both the site and functions require [Node.js](https://nodejs.org/en/) `14`. In o
 
 #### Installing Node dependencies
 
-With Node installed and this repo forked and cloned, it's time to install the site's dependencies. Open the cloned repository's folder in your command line and run `npm ci` to install dependencies. Be sure to run that command in the `functions` folder.
+With Node installed and this repo forked and cloned, it's time to install the site's dependencies. Open the cloned repository's folder in your command line and run `npm ci` to install dependencies. Be sure to run that command in the `functions` folder, too.
 
 ### Running locally
 
