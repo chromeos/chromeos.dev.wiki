@@ -1,3 +1,5 @@
+**We just launched a ground-up refactor of this site. This wiki may be out of date while we're updating our documentation to match our new codebase**
+
 Thanks for your interest in contributing to ChromeOS.dev! The following topics will help guide you towards the best place to provide feedback, how to work with us on GitHub, and how to build and run the site locally. Once you're set up, be sure to check out our [folder structure](Folder-Structure) to learn where everything goes and our [coding standards](Coding-standards) to learn our best practices for writing code.
 
 <!-- TOC -->
